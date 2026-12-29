@@ -6,11 +6,11 @@
 #
 # Usage: macos/build-ffmpeg.sh <arm64|x86_64> [output dir]
 # Runs on a Mac of that architecture with the Xcode command line tools, pkg-config and, for
-# x86_64, nasm. Writes ffmpeg-n<version>-macos-<arm64|x64>-lgpl-shared-9.0.tar.xz and its .sha256.
+# x86_64, nasm. Writes ffmpeg-n<version>-macos-<arm64|x64>-lgpl-shared-9.1.tar.xz and its .sha256.
 set -euo pipefail
 
-FFMPEG_VERSION=9.0.2
-FFMPEG_SHA256=8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
+FFMPEG_VERSION=9.1
+FFMPEG_SHA256=1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
 OPUS_VERSION=1.6.1
 OPUS_SHA256=6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
 MINIMUM_MACOS=12.3
@@ -28,7 +28,7 @@ esac
 
 export MACOSX_DEPLOYMENT_TARGET="$MINIMUM_MACOS"
 JOBS="$(sysctl -n hw.ncpu)"
-NAME="ffmpeg-n$FFMPEG_VERSION-macos-$LABEL-lgpl-shared-9.0"
+NAME="ffmpeg-n$FFMPEG_VERSION-macos-$LABEL-lgpl-shared-9.1"
 SCRIPT="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 mkdir -p "$OUT"
 OUT="$(cd "$OUT" && pwd)"
